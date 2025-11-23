@@ -1,0 +1,174 @@
+/* --- 1. CSS DEĞİŞKENLERİ & AYARLAR --- */
+        :root {
+            --bg-body: #050505;       /* Zifiri siyaha yakın */
+            --bg-card: #121212;       /* Kart rengi */
+            --text-main: #ffffff;     /* Ana yazı */
+            --text-muted: #a0a0a0;    /* Sönük yazı */
+            --accent: #00d2ff;        /* Vurgu rengi (Neon Mavi) */
+            --border: #222222;        /* Çerçeve rengi */
+            --container-width: 1200px;
+        }
+
+        /* Sıfırlama (Reset) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            width: 100%;
+            overflow-x: hidden; /* Yatay taşmayı kesin engeller */
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { width: 100%; display: block; }
+
+        /* --- 2. YARDIMCI SINIFLAR --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent);
+            color: #000;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+        }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* --- 3. HEADER (ÜST KISIM) --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+
+        nav ul { display: flex; gap: 25px; }
+        nav a { font-size: 0.9rem; color: var(--text-muted); }
+        nav a:hover, nav a.active { color: var(--text-main); }
+
+        .cart-wrap { position: relative; cursor: pointer; font-size: 1.2rem; }
+        .cart-badge {
+            position: absolute; top: -8px; right: -8px;
+            background: var(--accent); color: #000;
+            font-size: 0.7rem; font-weight: bold;
+            width: 18px; height: 18px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+        }
+
+        /* --- 4. HERO (GİRİŞ) --- */
+        .hero {
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 60px; /* Header payı */
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 70%);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: var(--text-muted); font-size: 1.2rem; margin-bottom: 30px; }
+
+        /* --- 5. ÜRÜNLER --- */
+        .products-section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; font-size: 2rem; }
+
+        .product-grid {
+            display: grid;
+            /* Responsive Grid: En az 280px, sığmazsa alta geç */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+            position: relative;
+        }
+        .card:hover { border-color: var(--accent); transform: translateY(-5px); }
+
+        .card-img-box {
+            height: 250px;
+            width: 100%;
+            overflow: hidden;
+            background: #222;
+        }
+        .card-img-box img { object-fit: cover; height: 100%; transition: 0.5s; }
+        .card:hover img { transform: scale(1.05); }
+
+        .card-info { padding: 20px; }
+        .card-title { font-size: 1.1rem; margin-bottom: 8px; }
+        .card-price { font-size: 1.2rem; font-weight: 600; color: var(--accent); display: block; margin-bottom: 15px; }
+
+        .btn-add {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid #333;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-add:hover { background: white; color: black; }
+
+        /* --- 6. FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* --- 7. KRİTİK MOBİL DÜZENLEMELERİ --- */
+        @media (max-width: 768px) {
+            /* Konteyner kenarlarını daralt */
+            .container { padding: 0 15px; }
+            
+            /* Menüyü mobilde gizle (Basitlik için) */
+            nav { display: none; }
+            
+            /* Hero başlığını küçült */
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            
+            /* Ürünleri tek sütuna düşür ve ortala */
+            .product-grid { 
+                grid-template-columns: 1fr; 
+                gap: 25px;
+            }
+        }
